@@ -1,0 +1,24 @@
+package com.example.springsecurityproject.Entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Session {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long Id;
+    private String refreshToken;
+    @CreationTimestamp
+    private LocalDateTime lastUsedAt;
+    @ManyToOne
+    UserEntity userEntity;
+}
